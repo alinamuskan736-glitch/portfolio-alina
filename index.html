@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alina - Graphic Designer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --baby-blue: #A7C7E7;
+            --off-white: #F9FAFB;
+            --navy-blue: #1F2937;
+            --coral-pink: #FB7185;
+            --dark-slate: #374151;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-slate);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(249, 250, 251, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(31, 41, 55, 0.1);
+            padding: 1rem 0;
+            font-size: 25px;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--navy-blue) !important;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: var(--navy-blue) !important;
+            font-weight: 600;
+            position: relative;
+            margin: 0 0.5rem;
+            font-size: 19px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral-pink);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--coral-pink) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            background: var(--baby-blue);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(251, 113, 133, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(30px, 30px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-name {
+            font-size: 60px;
+            font-family: serif;
+            font-weight: 900;
+            color: var(--navy-blue);
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease;
+            line-height: 1.8;
+        }
+
+        .hero-tagline-1 {
+            font-size: 20px;
+            font-family: sans-serif;
+            color: var(--dark-slate);
+            animation: fadeInUp 1s ease 0.2s backwards;
+            line-height: 2;
+        }
+
+        .hero-tagline {
+            font-size: 20px;
+            font-family: sans-serif;
+            color: var(--navy-blue);
+            animation: fadeInUp 1s ease 0.2s backwards;
+            line-height: 1.5;
+            width: 90%;
+        }
+
+        .cta-buttons {
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn-custom {
+            background: var(--coral-pink);
+            color: white;
+            padding: 13px 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(251, 113, 133, 0.3);
+            font-size: 18px;
+        }
+
+        .btn-custom:hover {
+            background: var(--navy-blue);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(31, 41, 55, 0.4);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--navy-blue);
+            margin-bottom: 3.5rem;
+            text-align: center;
+            position: relative;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 5px;
+            background: var(--coral-pink);
+            margin: 1.2rem auto;
+            border-radius: 10px;
+        }
+
+        /* About Section */
+        .bg-off-white {
+            background: var(--off-white);
+        }
+
+        .about-photo {
+            height: 450px;
+            background: linear-gradient(135deg, var(--coral-pink), var(--baby-blue));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            font-size: 6rem;
+            color: white;
+            box-shadow: 0 20px 60px rgba(251, 113, 133, 0.3);
+            transition: transform 0.3s;
+            margin-right: 120px;
+            border-radius: 20px;
+        }
+
+        .about-photo img {
+            border-radius: 20px;
+        }
+
+        .about-photo:hover {
+            transform: scale(1.02);
+        }
+
+        .about-card {
+            background: white;
+            border: 3px solid var(--navy-blue);
+            border-radius: 30px;
+            padding: 3rem;
+            width: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(31, 41, 55, 0.1);
+            margin-left: -45px;
+        }
+
+        .about-card:hover {
+            border-color: var(--coral-pink);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(251, 113, 133, 0.3);
+        }
+
+        .about-text {
+            font-size: 17px;
+            line-height: 27px;
+            color: var(--navy-blue);
+        }
+
+        .about-text h3 {
+            color: var(--coral-pink);
+            font-size: 30px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Projects Cards */
+        .project-card {
+            background: white;
+            border: 3px solid var(--navy-blue);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(251, 113, 133, 0.4);
+            border-color: var(--coral-pink);
+        }
+
+        .project-image {
+            /* height: 280px; */
+            background: linear-gradient(135deg, var(--baby-blue), var(--navy-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            height: 100%;
+            width: 100%;
+        }
+
+        .project-card:hover .project-image::after {
+            opacity: 1;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(251, 113, 133, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.6rem;
+            color: var(--navy-blue);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            font-size: 25px;
+        }
+
+        .project-category {
+            font-size: 17px;
+            font-weight: 600;
+            text-transform: math-auto;
+            letter-spacing: 0.3px;
+        }
+
+        .heading {
+            color: black;
+            text-align: center;
+        }
+
+        .btn-demo {
+            background: var(--coral-pink);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 2px solid var(--coral-pink);
+            border-radius: 25px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-demo:hover {
+            background: var(--navy-blue);
+            color: white;
+            border-color: var(--navy-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--navy-blue);
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(31, 41, 55, 0.1);
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(251, 113, 133, 0.2);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.75rem;
+            top: 2rem;
+            width: 24px;
+            height: 24px;
+            background: var(--coral-pink);
+            border: 5px solid var(--navy-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--off-white);
+        }
+
+        .timeline-title {
+            font-size: 1.6rem;
+            color: var(--navy-blue);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .timeline-text {
+            color: var(--dark-slate);
+            font-size: 20px;
+        }
+
+        /* Experience Cards */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .experience-card {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5px 25px var(--coral-pink);
+        }
+
+        .experience-header {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--coral-pink);
+        }
+
+        .experience-header-2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--baby-blue);
+        }
+
+        .experience-description {
+            font-size: 19px;
+            color: black;
+            line-height: 1.5;
+        }
+
+        /* Certificates Cards */
+        .certificate-card {
+            background: white;
+            border: 3px solid var(--navy-blue);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .certificate-card:hover {
+            border-color: var(--coral-pink);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(251, 113, 133, 0.3);
+        }
+
+        .certificate-card:hover .certificate-overlay {
+            opacity: 1;
+        }
+
+        .certificate-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--baby-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .certificate-image img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .certificate-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(251, 113, 133, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .certificate-overlay a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .certificate-name {
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--navy-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(31, 41, 55, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            height: 100%;
+        }
+
+        .testimonial-card::before {
+            content: '★★★★★';
+            color: var(--coral-pink);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(251, 113, 133, 0.2);
+        }
+
+        .testimonial-text {
+            color: var(--dark-slate);
+            font-size: 1.1rem;
+            margin-bottom: 1.8rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            color: var(--navy-blue);
+            font-weight: 700;
+            font-size: 1.1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .testimonial-author::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--coral-pink);
+            border-radius: 10px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--navy-blue);
+            color: var(--off-white);
+        }
+
+        .contact-section .section-title {
+            color: var(--off-white);
+        }
+
+        .contact-section .section-title::after {
+            background: var(--coral-pink);
+        }
+
+        .contact-text {
+            color: var(--off-white);
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .form-control {
+            padding: 1rem;
+            border: 2px solid rgba(251, 113, 133, 0.3);
+            border-radius: 15px;
+            background: rgba(249, 250, 251, 0.1);
+            color: var(--off-white);
+            font-size: 1rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(249, 250, 251, 0.5);
+        }
+
+        .form-control:focus {
+            border-color: var(--coral-pink);
+            background: rgba(249, 250, 251, 0.15);
+            color: var(--off-white);
+            box-shadow: none;
+        }
+
+        textarea.form-control {
+            min-height: 160px;
+        }
+
+        .btn-submit {
+            background: var(--coral-pink);
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(251, 113, 133, 0.4);
+        }
+
+        .btn-submit:hover {
+            background: var(--baby-blue);
+            color: var(--navy-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(167, 199, 231, 0.4);
+        }
+
+        .btn-submit a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--coral-pink);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(251, 113, 133, 0.4);
+        }
+
+        .social-icon:hover {
+            background: var(--baby-blue);
+            color: var(--navy-blue);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(167, 199, 231, 0.5);
+        }
+
+        footer {
+            background: #0F172A;
+            color: var(--off-white);
+            text-align: center;
+            padding: 2.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-name {
+                font-size: 3rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.75rem;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .about-card {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .about-photo {
+                margin-right: 0;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                font-size: 20px;
+                padding: 0.75rem 0;
+            }
+
+            .navbar-brand img {
+                width: 90px;
+            }
+
+            .navbar-collapse {
+                background: rgba(249, 250, 251, 0.98);
+                padding: 1rem;
+                margin-top: 1rem;
+                border-radius: 15px;
+                box-shadow: 0 5px 20px rgba(31, 41, 55, 0.15);
+            }
+
+            .nav-link {
+                font-size: 17px;
+                padding: 0.75rem 1rem;
+                margin: 0.25rem 0;
+                border-radius: 8px;
+                transition: all 0.3s;
+            }
+
+            .nav-link:hover {
+                background: rgba(251, 113, 133, 0.1);
+                padding-left: 1.5rem;
+            }
+
+            .nav-link::after {
+                display: none;
+            }
+
+            .hero-section {
+                padding-top: 120px;
+            }
+
+            .hero-name {
+                font-size: 2.8rem;
+                line-height: 1.2;
+            }
+
+            .hero-tagline,
+            .hero-tagline-1 {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .about-photo img{
+                height: 100%;
+                object-fit: cover;
+                width: 100%;
+            }
+
+            .about-card {
+                padding: 2rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.5rem 0;
+            }
+
+            .navbar-brand img {
+                width: 80px;
+            }
+
+            .navbar-collapse {
+                max-height: 400px;
+                overflow-y: auto;
+            }
+
+            .nav-link {
+                font-size: 16px;
+                text-align: center;
+            }
+
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+
+            .hero-name {
+                font-size: 2.2rem;
+                line-height: 1.2;
+                margin-bottom: 1rem;
+            }
+
+            .hero-tagline-1,
+            .hero-tagline {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                width: 100%;
+            }
+
+            .btn-custom {
+                padding: 10px 1.5rem;
+                font-size: 16px;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .about-photo {
+                height: 100%;
+                object-fit: cover;
+                width: 100%;
+            }
+
+            .about-photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .about-card {
+                padding: 1.5rem;
+                margin-left: 0;
+            }
+
+            .about-text {
+                font-size: 15px;
+                line-height: 24px;
+            }
+
+            .about-text h3 {
+                font-size: 24px;
+            }
+
+            .project-title {
+                font-size: 20px;
+            }
+
+            .project-category {
+                font-size: 15px;
+            }
+
+            .timeline-title {
+                font-size: 1.3rem;
+            }
+
+            .timeline-text {
+                font-size: 17px;
+            }
+
+            .experience-header {
+                font-size: 22px;
+            }
+
+            .experience-header-2 {
+                font-size: 18px;
+            }
+
+            .experience-description {
+                font-size: 16px;
+            }
+
+            .testimonial-text {
+                font-size: 1rem;
+            }
+
+            .contact-text {
+                font-size: 1.1rem;
+            }
+
+            .btn-submit {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .social-icon {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar {
+                padding: 0.5rem 0;
+            }
+
+            .navbar-brand img {
+                width: 70px;
+            }
+
+            .nav-link {
+                font-size: 15px;
+                padding: 0.6rem 1rem;
+            }
+
+            .hero-section {
+                padding-top: 90px;
+            }
+
+            .hero-name {
+                font-size: 1.9rem;
+                line-height: 1.2;
+                margin-bottom: 1rem;
+            }
+
+            .hero-tagline-1,
+            .hero-tagline {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .btn-custom {
+                padding: 8px 1.2rem;
+                font-size: 14px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 0.5rem !important;
+            }
+
+            .cta-buttons .btn-custom {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .section-title::after {
+                width: 80px;
+                height: 4px;
+                margin: 1rem auto;
+            }
+
+            .about-card {
+                padding: 1.2rem;
+            }
+
+            .about-text {
+                font-size: 14px;
+                line-height: 22px;
+            }
+
+            .about-text h3 {
+                font-size: 20px;
+                margin-bottom: 1rem;
+            }
+
+            .skill-heading {
+                font-size: 16px;
+            }
+
+            .about-text p img {
+                width: 24px !important;
+            }
+
+            .project-info {
+                padding: 1.5rem;
+            }
+
+            .project-title {
+                font-size: 18px;
+            }
+
+            .project-category {
+                font-size: 14px;
+            }
+
+            .btn-demo {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .timeline::before {
+                width: 3px;
+            }
+
+            .timeline-item {
+                padding: 1.2rem;
+                margin-bottom: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.3rem;
+                width: 20px;
+                height: 20px;
+            }
+
+            .timeline-title {
+                font-size: 1.1rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .timeline-text {
+                font-size: 15px;
+            }
+
+            .experience-card {
+                padding: 1.2rem;
+            }
+
+            .experience-header {
+                font-size: 20px;
+            }
+
+            .experience-header-2 {
+                font-size: 16px;
+            }
+
+            .experience-description {
+                font-size: 15px;
+            }
+
+            .certificate-image {
+                height: 180px;
+            }
+
+            .certificate-name {
+                padding: 1.2rem;
+                font-size: 1rem;
+            }
+
+            .testimonial-card {
+                padding: 2rem;
+            }
+
+            .testimonial-text {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .testimonial-author {
+                font-size: 1rem;
+            }
+
+            .contact-text {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .form-control {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            textarea.form-control {
+                min-height: 120px;
+            }
+
+            .btn-submit {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .navbar-brand img {
+                width: 65px;
+            }
+
+            .hero-name {
+                font-size: 1.6rem;
+                line-height: 1.2;
+            }
+
+            .hero-tagline-1,
+            .hero-tagline {
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .about-photo {
+                height: 220px;
+            }
+
+            .project-title {
+                font-size: 16px;
+            }
+
+            .timeline-title {
+                font-size: 1rem;
+            }
+
+            .experience-header {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <img src="assets/images/Alina Muskan Logo.png" alt="Alina Muskan Logo" width="100">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center hero-content">
+                    <h1 class="hero-name">Hey! I'm Alina Muskan</h1>
+                    <p class="hero-tagline-1">Graphic Designer | Video Editor | Driven by Creativity & Curiosity</p>
+                    <p class="hero-tagline mb-4">A passionate Graphic Designer and Video Editor, fueled by creativity
+                        and a keen interest in science. I craft visually stunning designs and engaging videos that tell
+                        stories, spark curiosity, and inspire innovation.</p>
+                    <div class="cta-buttons d-flex flex-wrap gap-3 justify-content-center">
+                        <a href="#projects" class="btn btn-custom">View My Work</a>
+                        <a href="pdfs/ALINA MUSKAN - Resume pdf.pdf" target="_blank" class="btn btn-custom" download>Download
+                            Resume</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-off-white">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <div class="about-photo"><img src="assets/images/Portfolio about image.jpg" alt="Portfolio about image"
+                            width="400px"></div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="about-card">
+                        <div class="about-text">
+                            <h3>Hi! I'm Alina</h3>
+                            <p>I’m a passionate Graphic Designer and Video Editor with a strong creative vision and a
+                                deep interest in science. I love turning ideas into visuals that tell stories, spark
+                                curiosity, and make a lasting impact. My work blends imagination, precision, and
+                                innovation to create designs and videos that engage and inspire.</p>
+                            <p>Collaborated as a Canva Graphic Design Partner with UV Edits, creating professional
+                                client designs, and co-authored the poem “The Love” in Unwritten Chapters, enhancing my
+                                creative and expressive skills.</p>
+                            <p>Beyond design, I volunteered in an IT workshop, assisting with activities and creating
+                                flyers, which strengthened my teamwork and creativity.</p>
+                            <p>In my free time, I enjoy drawing, painting, crafting from waste, jewelry making, crochet,
+                                and reading. My creativity and positive attitude drive me to learn, grow, and create
+                                meaningful visuals.</p>
+                            <div class="container my-5">
+                                <div class="row">
+                                    <!-- Left Side -->
+                                    <div class="col-md-6">
+                                        <h4 class="skill-heading">Editing & Video Skills:</h4>
+                                        <p><img src="assets/images/CapCut-Logo-removebg-preview.png" alt="CapCut" width="36">Video
+                                            Editing</p>
+                                        <p><img src="assets/images/canva_logo-removebg-preview.png" alt="Canva" width="35"> Motion
+                                            Graphics & Animation</p>
+                                        <p><img src="assets/images/synthesia_logo-removebg-preview.png" alt="Synthesia" width="31">
+                                            AI Video Creation</p>
+                                        <div class="container my-3"></div>
+                                        </ul>
+
+                                        <h4 class="skill-heading">Analytical & Creative Skills:</h4>
+                                        <p><img src="assets/images/creative problem.png" alt="problem solving" width="28"> Creative
+                                            Problem Solving</p>
+                                        <p><img src="assets/images/critical thinking.png" alt="critical thinking" width="27"> Critical
+                                            Thinking & Visual Storytelling</p>
+                                        <p><img src="assets/images/attention to detail.png" alt="attention to detail" width="27">
+                                            Attention to Detail & Concept Development</p>
+                                    </div>
+
+                                    <!-- Right Side -->
+                                    <div class="col-md-6">
+                                        <h4 class="skill-heading">Design Skills:</h4>
+                                        <p><img src="assets/images/canva_logo-removebg-preview.png" alt="Canva" width="35"> Graphic
+                                            Design</p>
+                                        <p><img src="assets/images/identity.png" alt="visual identity" width="27"> Branding & Visual
+                                            Identity</p>
+                                        <p><img src="assets/images/ux.png" alt="UI/UX" width="27"> UI/UX Design Principles</p>
+                                        </ul>
+
+                                        <h4 class="skill-heading">Tools & Technologies:</h4>
+                                        <p><img src="assets/images/canva_logo-removebg-preview.png" alt="Canva" width="35"> Canva</p>
+                                        <p><img src="assets/images/CapCut-Logo-removebg-preview.png" alt="CapCut" width="36"> CapCut
+                                        </p>
+                                        <p><img src="assets/images/synthesia_logo-removebg-preview.png" alt="Synthesia" width="31">
+                                            Synthesia</p>
+                                    </div>
+                                </div>
+                            </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="bg-off-white">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Cafe poster.png" alt="poster">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Cafe Poster</h3>
+                            <p class="project-category mb-0"> A visually appealing poster for Lavish Loft Cafe’s
+                                cappuccino,
+                                created as a personal project to showcase creativity and café-themed promotional design.
+                            </p>
+                            <a href="https://www.canva.com/design/DAGJgzKAHsI/16Y385nJP6RB5A-l7dSQ6g/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Women fashion store poster.png" alt="Women fashion store poster">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Women Fashion Store Poster</h3>
+                            <p class="project-category mb-0"> A stylish poster designed for a women’s fashion store as a
+                                personal project, showcasing creativity, trend-focused design, and visual appeal.
+                            </p>
+                            <a href="https://www.canva.com/design/DAGJssJapQc/9QDg1Rtz4L0PN_FhS5HjHQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/MU Graphics poster.png" alt=" MU Graphics poster">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">MU Graphics Service Poster</h3>
+                            <p class="project-category mb-0"> A poster showcasing MU graphic design services, created as
+                                a personal project to highlight creativity, branding skills, and visual communication
+                                expertise.</p>
+                            <a href="https://www.canva.com/design/DAGpXjpFnZk/_tv5ZTMRZcBV8XdMHf7aeg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Graphic Designing Course poster.png" alt=" Graphic Designing Course poster">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Graphic Designing Course Poster</h3>
+                            <p class="project-category mb-0">A poster promoting a graphic designing course, created as a
+                                personal project to demonstrate creativity, layout skills, and effective visual
+                                communication.</p>
+                            <a href="https://www.canva.com/design/DAG0p_0tG0I/zPUQEVDKEGE8-u_kj1JG4g/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Bakery poster.png" alt=" Bakery poster">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Biscuit Bakery Poster</h3>
+                            <p class="project-category mb-0">A vibrant poster designed for Hafeez Biscuit Bakery,
+                                highlighting their fresh bread, butter biscuits, and all-time favorite treats with
+                                appealing visuals to attract customers. (4 Pages)</p>
+                            <a href="https://www.canva.com/design/DAG1CkHnWYM/8qax3lBNV86YrS8kDOLNYg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Star biryani.png" alt=" Star biryani poster">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Ambur Star Biryani Uniform Designs</h3>
+                            <p class="project-category mb-0">A set of six waiter uniform designs created for Star
+                                Biryani Restaurant, blending comfort, style, and brand consistency to enhance the
+                                restaurant’s professional image.(6 Pages)</p>
+                            <a href="https://www.canva.com/design/DAGp24H7P94/0ZExYtCEDJR7IE_fWwLhTQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/NEW ARRIVAL poster size and mock up.png"
+                                alt=" NEW ARRIVAL poster and mock up poster">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Set of Six Diverse Mock up</h3>
+                            <p class="project-category mb-0">A set of six diverse mockups—including dress, hoodie, mug,
+                                wedding card, watch, and orange juice—created as personal projects to showcase product
+                                visualization and creative presentation skills.(6 Pages)</p>
+                            <a href="https://www.canva.com/design/DAGKpxmNxxw/u0MDngnnW8dAf9FMfEqeTg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Basketball logo and mock up T-shirt.png"
+                                alt=" Basketball logo and mock up T-shirt">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Basketball Logo and Mock Up T-shirt</h3>
+                            <p class="project-category mb-0">A basketball-themed logo and mockup T-shirt design created
+                                as a personal project, demonstrating sports branding, creativity, and apparel
+                                visualization skills.
+                                (2 Pages)</p>
+                            <a href="https://www.canva.com/des/DAGKign1hMRnKk/52yPdjiAgYePUhf_WOdhJg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Faaza dairy farm.png" alt=" Faaza dairy farm logo">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Faaza Dairy Farm Logo</h3>
+                            <p class="project-category mb-0">A clean and memorable logo designed for Faaza Dairy Farm,
+                                reflecting freshness, quality, and the brand’s identity through simple and effective
+                                design elements.</p>
+                            <a href="https://www.canva.com/design/DAGqZd-Q2dU/aivCi37dhRmaVFtwIUUvGQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/LTC Logo.png" alt=" LTC logo">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">LTC Logo</h3>
+                            <p class="project-category mb-0"> A clean and modern logo designed for LTC Uniform
+                                Manufacturing, reflecting professionalism, quality, and brand identity through simple
+                                yet impactful design elements.</p>
+                            <a href="https://www.canva.com/design/DAGsSW16Alg/lEk-ubUb7lGUmcyniBXXgw/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Tamil Logo.png" alt=" Tamil logo">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Tamil Logo</h3>
+                            <p class="project-category mb-0">A 3D Tamil logo designed for a client, combining modern
+                                depth and cultural aesthetics to create a visually striking and memorable brand
+                                identity.</p>
+                            <a href="https://www.canva.com/design/DAGqH9BBJh0/BezVS9K4S5UPgDEIsE-1Yw/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/types of logo.png" alt=" Types of logo">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Types of Logo</h3>
+                            <p class="project-category mb-0">A collection of original logo designs created to explore
+                                different styles and concepts, showcasing creativity, versatility, and branding skills.
+                            </p>
+                            <a href="https://www.canva.com/design/DAGKdwuCIVM/hUhhnFOoOzlu2KDvAn9t2w/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Engagement sticker.png" alt=" Engagement sticker">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Engagement Sticker</h3>
+                            <p class="project-category mb-0">Two different engagement sticker designs created as
+                                personal projects, exploring varied styles and layouts to showcase creativity and design
+                                versatility.(2 Pages)
+                            </p>
+                            <a href="https://www.canva.com/design/DAGNiJ0jgKI/C-D1iFSiTPj7MpiNM032fA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Client Expectations vs Reality.png" alt=" Client Expectations vs Reality">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Meme</h3>
+                            <p class="project-category mb-0">A humorous 'Expectation vs Reality' meme created as a
+                                personal project for social media, showcasing creativity and relatable content. Designed
+                                to engage audiences and highlight everyday contrasts with a playful twist.</p>
+                            <a href="https://www.canva.com/design/DAGvgcpHg6Y/HqDaxpR7BQrXOjU3ZtdCJw/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Slice Effect.png" alt=" Slice Effect">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Slice Effect</h3>
+                            <p class="project-category mb-0">A creative slice-effect image designed as a personal
+                                project, showcasing experimentation with visual effects and modern graphic techniques.
+                            </p>
+                            <a href="https://www.canva.com/design/DAGx5AZNo3o/iyg2KjT1MI2ZMSZ-WPrKZg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Mis'she Discount Sale!.png" alt=" Mis'she Discount Sale flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Discount Sale Flyer</h3>
+                            <p class="project-category mb-0">A promotional flyer designed for MIS'SHE Events,
+                                highlighting their discount sale with a visually engaging layout that captures attention
+                                and drives customer interest.(4 Pages)</p>
+                            <a href="https://www.canva.com/design/DAG0tdDpzn8/qHC6EiGzzIdEzez1O6v2HA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/BADMINTON flyer.png" alt=" badminton Flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Badminton Flyer</h3>
+                            <p class="project-category mb-0">A sporty and engaging flyer designed for MIS'SHE Events
+                                badminton competition, highlighting key details and creating excitement to attract
+                                participants.</p>
+                            <a href="https://www.canva.com/design/DAGPnVB4yb8/P45oQopqbHOb0Ilx3T5SXA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Eating Competition flyer.png" alt=" Eating Competition flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Eating Competition Flyer</h3>
+                            <p class="project-category mb-0">A vibrant flyer designed for MIS'SHE Events eating
+                                competition, combining eye-catching visuals and clear information to attract
+                                participants and create excitement around the event.</p>
+                            <a href="https://www.canva.com/design/DAGPthuColM/-mWpm5abD2lSnAMco-DmDw/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/EAT AND WIN flyer.png" alt=" EAT AND WIN flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Eat and Win Flyer</h3>
+                            <p class="project-category mb-0">A dynamic flyer designed for MIS'SHE Events, 'Eat and Win'
+                                campaign, using bold visuals and clear messaging to engage participants and promote the
+                                event effectively.</p>
+                            <a href="https://www.canva.com/design/DAGP3pJ6SM8/1kbx1oPtMPEVVKBuLxboEQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Momos A Treat in Every Bite! flyer.png" alt=" Momos flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Mottu Momo's Flyer</h3>
+                            <p class="project-category mb-0">A vibrant flyer designed for Mottu Momo’s, showcasing their
+                                snacks and fresh juices with appealing visuals to attract customers and boost
+                                engagement.</p>
+                            <a href="https://www.canva.com/design/DAGOjxiLNMg/L3_sQJGsa5DZmoTnRlIyhw/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Flats for Sale @ flyer.png" alt=" Flats for Sale flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Flats for Sale Flyer</h3>
+                            <p class="project-category mb-0">A flyer designed to promote flat sales, featuring clear
+                                information and an attractive layout to engage potential buyers.</p>
+                            <a href="https://www.canva.com/design/DAGRHsE63e0/wf2eJpMtOuuDbNdiFR11MQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/car driving flyer.png" alt=" car driving flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Car Driving School Flyer</h3>
+                            <p class="project-category mb-0">A visually appealing flyer designed for SHE Motor Driving
+                                School, promoting their course enrollment with clear information and engaging design to
+                                attract potential students.</p>
+                            <a href="https://www.canva.com/design/DAG0tQzxaIk/NhRuxZ7r1522bpkxD8mb3Q/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Grand flyer.png" alt="Boutique Opening Flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Boutique Opening Flyer</h3>
+                            <p class="project-category mb-0">A vibrant flyer designed for a boutique opening event,
+                                highlighting key details and creating excitement to attract attendees and promote the
+                                new store.
+                            </p>
+                            <a href="https://www.canva.com/design/DAGJ3vA-Hz4/0ny-NrsV18GI3r6tcJ03AA/edit
+" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/August Award flyer.png" alt="Flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">August Award Flyer</h3>
+                            <p class="project-category mb-0">A celebratory flyer designed for AspiraSys, honoring the
+                                August awardees with engaging visuals and clear messaging to highlight achievements and
+                                boost team morale.</p>
+                            <a href="https://www.canva.com/design/DAGxVlTsTNM/Dp_f4zEIMFxRXT_VSUZ_Ug/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Award flyer (1).png" alt=" Award flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Monthly Award Flyer</h3>
+                            <p class="project-category mb-0">A flyer designed for a monthly award ceremony, highlighting
+                                key details and creating an engaging layout to celebrate achievements and attract
+                                attendees.
+                            </p>
+                            <a href="https://www.canva.com/design/DAGvXBLaxbE/j25cCtul0pTn4MY5kHGJ8w/edit
+" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Congratulations IT Workshop flyer.png" alt="IT Workshop flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">IT Workshop Flyer</h3>
+                            <p class="project-category mb-0">A congratulatory flyer designed for AspiraSys, celebrating
+                                the top three performers of a one-day IT workshop with vibrant visuals and clear
+                                messaging to recognize achievement and motivate participants.</p>
+                            <a href="https://www.canva.com/design/DAGwBYCoEIk/URRj5ecstr5299p2VKRQaA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/congratulations IT Team flyer.png" alt="IT Team flyer">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">IT Team Joining Flyer</h3>
+                            <p class="project-category mb-0">A celebratory flyer designed for AspiraSys, congratulating
+                                a new team member joining Farida IT Team, combining cheerful visuals and clear messaging
+                                to create an engaging announcement.</p>
+                            <a href="https://www.canva.com/design/DAGvRQ5ajD0/C_1DT8TTXAt12oQzRliuDA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/ID Card .png" alt="ID Card">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Identity Card</h3>
+                            <p class="project-category mb-0">School and office ID card designs created as personal
+                                projects, demonstrating attention to detail, clear layout, and professional branding.(3
+                                Pages)</p>
+                            <a href="https://www.canva.com/design/DAGJxt4za18/G2VGQqQfO-Ff9kRSYWX_Pg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/blue wedding card.png" alt="blue wedding Card">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title"> Wedding Card</h3>
+                            <p class="project-category mb-0">A beautifully designed blue-themed wedding card created as
+                                a personal project, combining elegance and modern aesthetics to create an inviting and
+                                memorable design.</p>
+                            <a href="https://www.canva.com/design/DAGK1hM4gq0/DeAqp2NjDOBDZvSebSikOQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Wedding card (1).png" alt="wedding Card">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title"> Wedding Card</h3>
+                            <p class="project-category mb-0">A vibrant green-themed wedding card created as a personal
+                                project, blending elegance and freshness to craft a design that feels lively, inviting,
+                                and memorable.</p>
+                            <a href="https://www.canva.com/design/DAG069zRgv4/xAi1BnodZ2zoGPAtuikOKw/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Wedding frame.png" alt="wedding frame">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title"> Wedding Frame</h3>
+                            <p class="project-category mb-0">An elegant wedding frame design created as a personal
+                                project, showcasing refined aesthetics and a sophisticated layout suitable for special
+                                occasions.</p>
+                            <a href="https://www.canva.com/design/DAG067k-OGg/xWIUDVkN5EFBgU7dYWNXOg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Furniture catalog.png" alt="Furniture catalog">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Furniture Catalog</h3>
+                            <p class="project-category mb-0">A furniture catalog created as a personal project,
+                                showcasing a variety of pieces for Honey Pot Furniture with a clean layout and engaging
+                                visuals to highlight each item.(6 Pages)</p>
+                            <a href="https://www.canva.com/design/DAGKMCjf8qQ/Cw-rZJ1TNdgI_qHiasSSBA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Empty image.jpg" alt="Empty image">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Coming Soon</h3>
+                            <p class="project-category mb-0">A new creative project is on the way — stay tuned for
+                                something fresh and inspiring.</p>
+                            <a href="" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Empty image.jpg" alt="Empty image">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Something New Ahead</h3>
+                            <p class="project-category mb-0">A fresh project is taking shape — stay tuned for the
+                                reveal.</p>
+                            <a href="" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Empty image.jpg" alt="Empty image">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Creative Update Soon</h3>
+                            <p class="project-category mb-0">Working behind the scenes on a design that reflects growth
+                                and creativity.</p>
+                            <a href="" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Innovative business card.png" alt="Innovative Business Card">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Innovative Electronics Business Card</h3>
+                            <p>An innovative business card and logo design for an electronics brand, created as a
+                                personal project to showcase creativity, modern branding, and professional design
+                                skills.
+                            </p>
+                            <a href="https://www.canva.com/design/DAGJKeXQInM/2S116zWLYcnEZ2FBY71pJg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/VR Gaming business card.png" alt="VR Gaming business Card">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">VR Gaming Business Card</h3>
+                            <p>A VR gaming-themed business card and logo design, created as a personal project to
+                                showcase modern branding, creativity, and visually engaging design skills.</p>
+                            <a href="https://www.canva.com/design/DAGK52aKrys/HpRmO1h8zrUauNrnoJAmWg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Notebook stickers.png" alt="Notebook stickers">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Notebook and Eid-ul-Adha Stickers</h3>
+                            <p>A collection of fun and vibrant stickers, including Doraemon and Pikachu characters for
+                                notebooks, and an Eid-ul-Adha themed design, created as personal projects to showcase
+                                creativity and playful illustration skills.(7 Pages)</p>
+                            <a href="https://www.canva.com/design/DAGJavYlabQ/FTGwvBzJdIc4aUU0pfse4w/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Nature notebook cover.png" alt=" Nature Notebook Cover">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Notebook Cover</h3>
+                            <p>A notebook cover designed as a personal project, featuring a serene waterfall visual to
+                                create an appealing and nature-inspired design.</p>
+                            <a href="https://www.canva.com/design/DAGJVzBhlgs/sonzK14xdP3xd0bF0GbmoQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/APPLE brochure.png" alt="APPLE brochure">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">APPLE Company brochure</h3>
+                            <p>A brochure featuring Apple products, created as a personal project to showcase product
+                                presentation skills, clean layout, and engaging design.(2 Pages)</p>
+                            <a href="https://www.canva.com/design/DAGK6srp_Nk/tBAQMpCnD8G_5ZNeCk-_GA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Health brochure.png" alt="Health brochure">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Hospital Brochure</h3>
+                            <p>A brochure designed for Sagar Hospital as a personal project, presenting services and
+                                facilities with a clean layout and engaging visuals to communicate professionalism and
+                                trust.(2 Pages)</p>
+                            <a href="https://www.canva.com/design/DAGKAU2dxqU/9QuYu9b3BAuiqHNur0NEsQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <ul></ul>
+                <ul>
+                    <div class="heading">
+                        <h2>--------- VIDEO ---------</h2>
+                    </div>
+                </ul>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Ibn Battuta.png" alt="Ibn Battuta">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Ibn Battuta Video</h3>
+                            <p class="project-category mb-0">A short video created on the life journey of Ibn Battuta,
+                                highlighting his travels and achievements through engaging visuals and informative
+                                storytelling.</p>
+                            <a href="https://www.canva.com/design/DAGyjowuyis/-8tBuq-ctvyVNqtCeCmcKQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/VFX Editor.png" alt="VFX Editor">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">VFX Editor Video</h3>
+                            <p class="project-category mb-0">A short video titled The Reality of a VFX Editor, created
+                                as a personal project to showcase the behind-the-scenes challenges and creativity
+                                involved in visual effects editing.</p>
+                            <a href="https://www.canva.com/design/DAGzBccAGUw/t8jhC6frBdj9W_evYhkgxQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Sangam Silks.png" alt="Sangam Silks">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Sangam Silks and Readymades Video</h3>
+                            <p class="project-category mb-0">A promotional video created for Sangam Silks and
+                                Readymades, highlighting their new arrivals with engaging visuals and smooth transitions
+                                to attract customer attention.</p>
+                            <a href="https://www.canva.com/design/DAGzilSJNnI/avSdlaY_JxTWcUB1KotXyg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-5">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Top free AI tools.png" alt="Top free AI tools">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Top Free AI Tools - 2025 Video</h3>
+                            <p class="project-category mb-0">A portrait-format video project created using Canva and
+                                Synthesia, showcasing the top free AI tools in 2025 with engaging visuals, informative
+                                narration, and a modern presentation style.</p>
+                            <a href="https://app.synthesia.io/#/video-edit/fce8b9b7-6ccb-48d3-9b37-3c34c1d84cd3"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Presentation - Digital Marketing Strategies for 2025.png"
+                                alt="Digital Marketing Strategies">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Presentation - Digital Marketing Strategies for 2025</h3>
+                            <p>A presentation slide create as a project on Digital Marketing Strategies for 2025,
+                                incorporating various Canva tips and tricks to enhance design, engagement, and visual
+                                communication. The slides are designed to clearly convey strategies, provide practical
+                                insights, and showcase creative ways to present information effectively.(Preview)</p>
+                            <a href="https://www.canva.com/design/DAGxzlmWuY4/wb1EJsm0ELpxWnz5IhkqsA/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Customizing Template Task.png" alt="Customizing Template ">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">How to Customize Personalized Templates in Canva</h3>
+                            <p>A step-by-step tutorial presented as video-style slides project, demonstrating how to
+                                customize personalized templates — styling page layouts, flip designs, drag-and-drop
+                                workflows, undo/redo, and element positioning to streamline design processes.(Preview)
+                            </p>
+                            <a href="https://www.canva.com/design/DAGwfuKALw8/uOnhuuOnAppQe0u2MT_txQ/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Content Creator.png" alt="Content Creator">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Want to Be a Content Creator in 2025? Video</h3>
+                            <p>A project video titled Want to Be a Content Creator in 2025, showcasing tips, strategies,
+                                and creative insights on building a successful content creation journey in the modern
+                                digital era.</p>
+                            <a href="https://www.canva.com/design/DAGzHvaT0Hs/ddQ-zykMRSMucIm3FKp4tg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/GPS Location.png" alt="GPS Location">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">GPS Location Tracking and Zoom-in and Zoom-out Effects Video</h3>
+                            <p>A creative video demonstrating GPS location tracking from one country to another,
+                                including zoom-in and zoom-out effects on specific countries, designed as a personal
+                                project to showcase animation and editing skills.</p>
+                            <a href="https://www.canva.com/design/DAGydAw4fBw/VlPNUhPGrDi1ttBpONtIXw/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Great wall of china.png" alt="Great wall of china">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">The Great Wall of China Video</h3>
+                            <p>A short video of the Great Wall of China featuring dynamic moving effects, created as a
+                                personal project to showcase motion design and video editing skills.</p>
+                            <a href="https://www.canva.com/design/DAGyi8sAqTw/bC-geOqXnoM0KpSrr80pTg/edit"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/Want to stand out.png" alt="Want to stand out">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Want to Stand Out? Think Critically Video</h3>
+                            <p>A project video titled ‘Want to Stand Out? Think Critically’ — an instructional guide
+                                that walks viewers step-by-step through exercises and techniques to build their critical
+                                thinking skills for academic and professional success.</p>
+                            <a href="https://app.synthesia.io/#/video-edit/15339868-bbb5-43c8-9ea0-2aa6c5087202"
+                                target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/pinterest image.jpg" alt="">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">New Project Loading...</h3>
+                            <p>A fresh creative design is in progress — get ready for something exciting.</p>
+                            <a href="" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/pinterest image.jpg" alt="">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Coming Soon</h3>
+                            <p>Something new is on the way! A fresh addition to my portfolio will be revealed soon.</p>
+                            <a href="" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/images/pinterest image.jpg" alt="">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Creative Exploration</h3>
+                            <p>An upcoming personal project exploring new styles, design trends, and visual
+                                experimentation.</p>
+                            <a href="" target="_blank" class="btn-demo mt-3">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="bg-off-white">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--coral-pink);">Education</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="btn btn-sm rounded-pill"
+                                style="background-color: var(--coral-pink); color: white; border: var(--coral-pink);">2025</span>
+                            <h3 class="timeline-title"></h3>
+                            <h3 class="timeline-title">B.Sc. in Operation Theatre and Anaesthesia Technology (OTAT)</h3>
+                            <p class="timeline-text mb-0">Currently Pursuing — CNK Institute of Allied Health Sciences,
+                                Bengaluru</p>
+                            <h3 class="timeline-title"></h3>
+                            <p class="timeline-text mb-0">Pursuing a comprehensive undergraduate program focused on
+                                surgical assistance, anaesthesia procedures, and operation theatre management. Gaining
+                                hands-on experience in maintaining sterile environments, assisting surgeons, and
+                                understanding anaesthetic techniques to ensure patient safety during surgical
+                                procedures.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="btn btn-sm rounded-pill"
+                                style="background-color: var(--coral-pink); color: white; border: var(--coral-pink);">2022</span>
+                            <h3 class="timeline-title"></h3>
+                            <h3 class="timeline-title">High School & Higher Secondary Education</h3>
+                            <p class="timeline-text mb-0">Hasnath-E-Jaria Girls Higher Secondary School </p>
+                            <h3 class="timeline-title"></h3>
+                            <p class="timeline-text mb-0">Completed HSC (12th Standard) under the Tamil Nadu State Board
+                                Focused on Biology, nurturing my passion for becoming a doctor, along with Mathematics
+                                and a Distinction in English, developing strong analytical and communication skills.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="btn btn-sm rounded-pill"
+                                style="background-color: var(--coral-pink); color: white; border: var(--coral-pink);">2020</span>
+                            <h3 class="timeline-title"></h3>
+                            <h3 class="timeline-title">Primary School Degree</h3>
+                            <p class="timeline-text mb-0">Hasnath-E-Jaria Girls Higher Secondary School</p>
+                            <h3 class="timeline-title"></h3>
+                            <p class="timeline-text mb-0">Completed SSLC (10th Standard) under the Tamil Nadu State
+                                Board, Built a strong foundation in Science and English, developing analytical thinking,
+                                problem-solving, and effective communication, with a keen interest in exploring
+                                scientific concepts and language.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-6">
+                    <div class="experience-card mb-4">
+                        <h3 class="experience-header">Canva Designer & Video Editor [Present]</h3>
+                        <h3 class="experience-header-2">AspiraSys</h3>
+                        <section id="Projects" class="mt-2 mb-2 pt-2 pb-2"></section>
+                        <p class="experience-description">Created visually engaging content and videos to support
+                            projects and events using Canva and Synthesia.</p>
+                        <ul>
+                            <p class="experience-description"> • Designed flyers, visual materials, and presentation
+                                slides
+                                with attention to layout and aesthetics.</p>
+                            <p class="experience-description"> • Produced videos with animations and transitions for
+                                presentations and social media campaigns.</p>
+                            <p class="experience-description"> • Developed creative solutions that enhanced engagement,
+                                storytelling, and overall visual impact.</p>
+                        </ul>
+                    </div>
+                    <div class="experience-card mb-4">
+                        <h3 class="experience-header">Canva Graphic Designing Partner [2024 - Present]</h3>
+                        <h3 class="experience-header-2">UV Edits</h3>
+                        <section id="Projects" class="mt-2 mb-2 pt-2 pb-2"></section>
+                        <p class="experience-description">With more than one year of experience, I have been creating
+                            professional and visually
+                            engaging designs for clients using Canva, delivering tailored solutions that enhanced brand
+                            visibility.</p>
+                        <ul>
+                            <p class="experience-description"> • Designed posters, flyers, logos, and marketing
+                                materials for clients.</p>
+                            <p class="experience-description"> • Worked closely with the client to understand
+                                requirements and meet deadlines.</p>
+                            <p class="experience-description"> • Developed creative concepts aligned with client
+                                branding and vision.</p>
+                            <p class="experience-description"> • Edited and enhanced images, layouts, and visual
+                                elements for high-quality outputs.</p>
+                            <p class="experience-description"> • Provided design solutions that increased client
+                                engagement and visual impact.</p>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-6">
+                    <div class="experience-card mb-4">
+                        <h3 class="experience-header">Workshop Volunteer [2025]</h3>
+                        <h3 class="experience-header-2">AspiraSys</h3>
+                        <section id="Projects" class="mt-2.5 mb-2.5 pt-3 pb-3"></section>
+                        <p class="experience-description">Volunteered in a hands-on IT workshop organized by AspiraSys,
+                            assisting in event coordination and creative design tasks.</p>
+                        <ul>
+                            <p class="experience-description"> • Helped in IT workshop & manage
+                                participant activities. Designed flyers and visuals for top
+                                performers.</p>
+                            <p class="experience-description"> • Assisted with registration and prepared certificates
+                                for guests to distribute to participants and winners. Gained experience in teamwork &
+                                organization.</p>
+                        </ul>
+                    </div>
+                    <div class="experience-card mb-4">
+                        <h3 class="experience-header">Creative Writing / Co-Author [2024]</h3>
+                        <h3 class="experience-header-2">Book: Unwritten Chapters — Published by Inkdecor Publication,
+                            Available on Amazon.</h3>
+                        <section id="Projects" class="mt-2 mb-2 pt-2 pb-2"></section>
+                        <p class="experience-description">Developed a passion for storytelling and creative expression
+                            through poetry, contributing to a published book that celebrates individuality and
+                            self-love. This experience strengthened my ability to convey emotions and ideas through
+                            words while enhancing my creative thinking skills.</p>
+                        <ul>
+                            <p class="experience-description"> • Co-authored a self-composed poem titled “The Love”,
+                                centered on self-love and empowerment.</p>
+                            <p class="experience-description"> • Contributed to Unwritten Chapters, published by
+                                Inkdecor Publication and listed on Amazon.</p>
+                            <p class="experience-description"> • Gained experience in creative writing, emotional
+                                storytelling, and content refinement.</p>
+                            <p class="experience-description"> • Developed skills in conceptual thinking and conveying
+                                ideas with clarity and emotion.</p>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="bg-off-white">
+        <div class="container">
+            <h2 class="section-title">Certificates</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="assets/images/VE Certificate image.png" alt="bASIC Video Editing">
+                            <div class="certificate-overlay"><a href="pdfs/VE Certificate.pdf" target="_blank">VIEW</a></div>
+                        </div>
+                        <div class="certificate-name">Basic Online Digital Course</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="assets/images/Basic Graphic Design.png" alt="Basic Graphic Design">
+                            <div class="certificate-overlay"><a href="pdfs/Basic graphic design.pdf" target="_blank">VIEW</a>
+                            </div>
+                        </div>
+                        <div class="certificate-name">Basic Graphic Design Course</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="assets/images/Simplilearn.png" alt="Simplilearn">
+                            <div class="certificate-overlay"><a href="pdfs/Simplilearn certificate.pdf"
+                                    target="_blank">VIEW</a></div>
+                        </div>
+                        <div class="certificate-name">Simplilearn Canva Beginner Course</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="assets/images/Co - Author certificate.jpg" alt="Co - Author certificate">
+                            <div class="certificate-overlay"><a href="assets/images/Co - Author certificate.jpg"
+                                    target="_blank">VIEW</a>
+                            </div>
+                        </div>
+                        <div class="certificate-name">Co-Author Certificate</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="assets/images/Nano banana.png" alt="Nano banana">
+                            <div class="certificate-overlay"><a href="pdfs/Nano banana.pdf" target="_blank">VIEW</a></div>
+                        </div>
+                        <div class="certificate-name">Nano Banana: Image Magic with Gemini 2.5 Flash</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="certificate-card">
+                        <div class="certificate-image">
+                            <img src="assets/images/Chatgpt as ur assistant.png" alt="Chatgpt as ur assistant">
+                            <div class="certificate-overlay"><a href="pdfs/Chatgpt as ur assistant.pdf"
+                                    target="_blank">VIEW</a></div>
+                        </div>
+                        <div class="certificate-name">Chatgpt as your Assistant</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="bg-off-white">
+        <div class="container">
+            <h2 class="section-title">Testimonials</h2>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">“Alina is a creative and dedicated student with a strong sense of
+                            design and storytelling. Her work reflects great attention to detail and a genuine passion
+                            for learning.”</p>
+                        <p class="testimonial-author mb-0">- Mahe Naaz, Mentor</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">“Alina is a creative and dedicated designer with a great sense of
+                            visual balance and storytelling. Her designs perfectly complement modern frontend aesthetics
+                            and reflect strong attention to detail.”</p>
+                        <p class="testimonial-author mb-0">- Maliha Bathool, Frontend Developer</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">“Alina is a professional designer who brings creativity and fresh
+                            ideas to every project. Her attention to detail and ability to turn concepts into appealing
+                            designs make her a valuable contributor.”</p>
+                        <p class="testimonial-author mb-0">-Fellow Mates, AspiraSys</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="contact-text text-center">Let's collaborate! Reach out for projects, partnerships, or
+                        creative ideas.</p>
+                    <form class="mb-5" onsubmit="handleSubmit(event)">
+                        <div class="mb-4">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-4">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-4">
+                            <textarea class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-submit"><a
+                                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alinamuskan736@gmail.com"
+                                    target="_blank">Send Message</a></button>
+                        </div>
+                    </form>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="https://www.linkedin.com/in/alinamuskan" target="_blank" class="social-icon"
+                            title="LinkedIn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alinamuskan736@gmail.com"
+                            target="_blank" class="social-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="mb-0">&copy; 2025 Alina Muskan. All rights reserved. Crafted with passion and precision.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>\n</body>
+
+</html>
+
